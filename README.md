@@ -1,6 +1,6 @@
 # 🧭 Berkelana Travel — Sistem Administrasi
 
-**Repository GitHub:** https://github.com/athifah45224303-bit/travel-berkelana  
+**Repository GitHub:** https://github.com/purnamadias10-dotcom/travel-berkelana  
 **URL aplikasi live:** `[isi URL Streamlit Community Cloud setelah deployment]`
 
 Aplikasi administrasi travel berbasis **Python, Streamlit, dan SQLite** untuk
@@ -12,6 +12,27 @@ Aplikasi memakai **login username + password** dengan role Admin, Owner, dan
 Pelanggan. Pada database baru, Owner pertama dibuat memakai kode rahasia dari
 konfigurasi; Owner kemudian membuat Admin pertama. Pendaftaran Pelanggan harus
 disetujui Admin sebelum akun dapat login.
+
+---
+
+## 👥 Anggota Kelompok
+
+| No | Nama | NIM | Peran utama |
+|---:|---|---|---|
+| 1 | `[Nama Anggota 1]` | `[NIM]` | Koordinator, perbaikan UTS, dan analisis akses/KPI |
+| 2 | `[Nama Anggota 2]` | `[NIM]` | Database, keamanan, dan otorisasi sisi server |
+| 3 | `[Nama Anggota 3]` | `[NIM]` | Antarmuka Streamlit, dasbor, dan ekspor CSV |
+| 4 | `[Nama Anggota 4]` | `[NIM]` | Pengujian, dokumentasi `docs/`, dan deployment |
+
+## 🔑 Akun Demo
+
+| Peran aplikasi | Username | Password |
+|---|---|---|
+| Admin / Petugas Loket | `admin_demo` | `AdminDemo123!` |
+| Owner / Pengambil Keputusan | `owner_demo` | `OwnerDemo123!` |
+| Pelanggan | `pelanggan_demo` | `PelangganDemo123!` |
+
+Akun demo hanya untuk aplikasi simulasi dan tidak boleh digunakan sebagai kredensial produksi.
 
 ---
 
@@ -382,3 +403,11 @@ tetap ada, tetapi kursi kembali tersedia.
 - Semua data tersimpan di `berkelana.db` pada folder proyek.
 - Pembayaran, refund, dan pengiriman tiket dilakukan di luar sistem.
 - Nota tersedia sebagai file teks yang dapat diunduh dan dicetak.
+
+---
+
+## 📚 Sumber dan Alat Bantu
+
+Sumber rujukan: modul mata kuliah Pemrograman Bisnis dan Perancangan Sistem Administrasi serta dokumentasi Python, Streamlit, SQLite, pytest, dan bcrypt.
+
+GitHub Copilot digunakan sebagai alat bantu penulisan dan pemeriksaan kode/dokumentasi. Rancangan bisnis, implementasi, pengujian, dan dokumen tetap ditinjau serta dipahami oleh seluruh anggota kelompok. AI tidak menggantikan tanggung jawab kelompok atas kebenaran aplikasi dan hasil UAS.
