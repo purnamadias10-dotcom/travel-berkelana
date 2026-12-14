@@ -2,12 +2,12 @@
 __pycache__/
 .pytest_cache/
 *.pyc
-.env
-*.env
-*.tmp
-*.log
 berkelana.db
 berkelana.db-wal
 berkelana.db-shm
 .streamlit/secrets.toml
+.env
+*.env
+*.tmp
+*.log
 laporan-berkelana.csv

@@ -248,18 +248,12 @@ def waktu_login() -> str:
 
 
 def siapkan_akun_demo() -> dict[str, dict[str, str]]:
-    """Pastikan tiga akun simulasi tersedia untuk pengujian lokal/live.
-
-    Hanya digunakan saat startup aplikasi; password adalah kredensial simulasi,
-    bukan credential rahasia produksi.
-    """
+    """Membuat akun simulasi untuk aplikasi lokal/live saat database kosong."""
     pengguna = db.daftar_pengguna()
     owner = next((item for item in pengguna if item["role"] == "pemilik"), None)
 
     if owner is None:
-        owner = db.buat_owner_awal(
-            "owner_demo", hash_password("OwnerDemo123!")
-        )
+        owner = db.buat_owner_awal("owner_demo", hash_password("OwnerDemo123!"))
 
     admin = db.cari_pengguna("admin_demo")
     if admin is None:
@@ -279,20 +273,14 @@ def siapkan_akun_demo() -> dict[str, dict[str, str]]:
     if admin is None:
         with db.konteks_otorisasi("pemilik", owner["id_user"]):
             admin = db.buat_pengguna(
-                "admin_demo",
-                hash_password("AdminDemo123!"),
-                "admin",
-                True,
+                "admin_demo", hash_password("AdminDemo123!"), "admin", True
             )
 
     pelanggan = db.cari_pengguna("pelanggan_demo")
     if pelanggan is None:
         try:
             pelanggan = daftar_mandiri(
-                "pelanggan_demo",
-                "PelangganDemo123!",
-                "Andi Pratama",
-                "081234567890",
+                "pelanggan_demo", "PelangganDemo123!", "Andi Pratama", "081234567890"
             )
         except db.KesalahanBisnis:
             pelanggan = db.cari_pengguna("pelanggan_demo")
@@ -300,9 +288,7 @@ def siapkan_akun_demo() -> dict[str, dict[str, str]]:
     if pelanggan and not pelanggan["disetujui"]:
         with db.konteks_otorisasi("admin", admin["id_user"]):
             pelanggan = db.setujui_pengguna(
-                pelanggan["id_user"],
-                aktor=admin["username"],
-                role="pelanggan",
+                pelanggan["id_user"], aktor=admin["username"], role="pelanggan"
             )
 
     return {

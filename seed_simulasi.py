@@ -8,7 +8,7 @@ import database as db
 
 def jalankan() -> None:
     db.init_db(seed=True)
-    akun = auth.siapkan_akun_demo()
+    auth.siapkan_akun_demo()
 
     print("Akun demo tersedia:")
     print("- owner_demo     / OwnerDemo123!")

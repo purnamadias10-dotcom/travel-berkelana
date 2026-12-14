@@ -1,7 +1,7 @@
 # 🧭 Berkelana Travel — Sistem Administrasi
 
-**URL aplikasi live:** `[ISIKAN URL STREAMLIT COMMUNITY CLOUD]`  
-**Repository GitHub:** `[ISIKAN URL REPOSITORY PUBLIK]`
+**Repository GitHub:** https://github.com/athifah45224303-bit/travel-berkelana  
+**URL aplikasi live:** `[isi URL Streamlit Community Cloud setelah deployment]`
 
 Aplikasi administrasi travel berbasis **Python, Streamlit, dan SQLite** untuk
 membantu petugas loket mencatat pelanggan, mengelola rute dan kursi, membuat
@@ -12,17 +12,6 @@ Aplikasi memakai **login username + password** dengan role Admin, Owner, dan
 Pelanggan. Pada database baru, Owner pertama dibuat memakai kode rahasia dari
 konfigurasi; Owner kemudian membuat Admin pertama. Pendaftaran Pelanggan harus
 disetujui Admin sebelum akun dapat login.
-
----
-
-## 👥 Anggota Kelompok
-
-| No | Nama | NIM | Peran utama |
-|---:|---|---|---|
-| 1 | `[Nama Anggota 1]` | `[NIM]` | Koordinator, perbaikan UTS, dan analisis akses/KPI |
-| 2 | `[Nama Anggota 2]` | `[NIM]` | Database, keamanan, dan otorisasi sisi server |
-| 3 | `[Nama Anggota 3]` | `[NIM]` | Antarmuka Streamlit, dasbor, dan ekspor CSV |
-| 4 | `[Nama Anggota 4]` | `[NIM]` | Pengujian, dokumentasi `docs/`, dan deployment |
 
 ---
 
@@ -48,7 +37,7 @@ disetujui Admin sebelum akun dapat login.
   mengunduh log. Owner tidak melihat riwayat transaksi terperinci.
 - **Pelanggan** mendaftar mandiri, lalu login setelah disetujui Admin; Pelanggan
   hanya dapat memesan dan melihat transaksi/notanya sendiri.
-- Pelanggan hanya dapat membatalkan pemesanan sebelum waktu keberangkatan.
+- Pelanggan hanya dapat membatalkan pemesanannya sebelum waktu keberangkatan.
 
 ### Yang sengaja tidak dibuat (sesuai ruang lingkup)
 
@@ -110,30 +99,6 @@ Admin menyetujuinya.
 Password minimal 8 karakter dan disimpan sebagai hash bcrypt, tidak pernah
 dalam bentuk teks biasa. Admin menyetujui akun Pelanggan melalui menu
 **Kelola Pengguna**.
-
-### Akun demo lokal
-
-Untuk database lokal yang baru atau yang belum memiliki akun, jalankan:
-
-```powershell
-python seed_simulasi.py
-```
-
-Script membuat akun demo berikut beserta data simulasi:
-
-| Role | Username | Password |
-|---|---|---|
-| Owner | `owner_demo` | `OwnerDemo123!` |
-| Admin | `admin_demo` | `AdminDemo123!` |
-| Pelanggan | `pelanggan_demo` | `PelangganDemo123!` |
-
-Akun demo hanya untuk pengujian/lokal dan harus diganti atau dihapus sebelum deployment publik.
-
-Untuk membuat laporan periode aktif menjadi CSV:
-
-```powershell
-python laporan.py --mulai 2026-01-01 --akhir 2026-12-31 --keluar laporan-berkelana.csv
-```
 
 ### Data contoh
 
@@ -217,12 +182,9 @@ Cakupan pengujian:
 berkelana_travel/
 ├── app.py                  # Titik masuk Streamlit, gerbang login, navigasi, sidebar
 ├── database.py             # Skema SQLite, CRUD, transaksi, aturan bisnis
-├── auth.py                 # Implementasi autentikasi utama
-├── keamanan.py             # Modul kompatibilitas/antarmuka keamanan
+├── auth.py                 # Hashing bcrypt, validasi password, sesi login
 ├── utils.py                # Format rupiah/tanggal, label waktu, teks nota
 ├── components.py           # CSS, kartu metrik, denah kursi, nota, badge
-├── seed_simulasi.py        # Membuat akun demo dan data simulasi lokal
-├── laporan.py              # Generator laporan CSV berdasarkan periode
 ├── assets/
 │   ├── logo.png            # Logo asli Berkelana Travel
 │   ├── logo-sidebar.png    # Logo ukuran sidebar (di-embed ke HTML)
@@ -239,20 +201,8 @@ berkelana_travel/
 │   ├── pengguna.py         # Pengelolaan akun pengguna
 │   └── kreator.py          # Identitas tim kreator
 ├── tests/
-│   ├── test_database.py    # Pengujian aturan bisnis
-│   ├── test_auth.py        # Pengujian autentikasi & pengguna
-│   ├── test_hak_akses.py   # Pengujian penolakan peran sisi server
-│   ├── test_laporan.py     # Pengujian laporan periode
-│   └── test_uas_pytest.py  # Pengujian dashboard dan pembatasan akses
-├── unittest-result.txt     # Bukti hasil 83 unit test
-├── pytest-result.txt       # Bukti hasil 99 pengujian pytest
-├── docs/
-│   ├── 01_erd_dan_kamus_data.md
-│   ├── 02_rancangan_akses_dan_dasbor.md
-│   ├── 03_hasil_pengujian.md
-│   └── 04_panduan_pengguna.md
-├── screenshot/
-│   └── README.md
+│   ├── test_database.py    # 34 pengujian aturan bisnis
+│   └── test_auth.py        # 22 pengujian autentikasi & pengguna
 ├── .streamlit/
 │   └── config.toml         # Tema warna aplikasi
 ├── requirements.txt
@@ -432,18 +382,3 @@ tetap ada, tetapi kursi kembali tersedia.
 - Semua data tersimpan di `berkelana.db` pada folder proyek.
 - Pembayaran, refund, dan pengiriman tiket dilakukan di luar sistem.
 - Nota tersedia sebagai file teks yang dapat diunduh dan dicetak.
-
----
-
-## 📚 Sumber dan Alat Bantu
-
-Sumber rujukan utama:
-
-- Modul mata kuliah Pemrograman Bisnis dan Perancangan Sistem Administrasi.
-- Dokumentasi Python, Streamlit, SQLite, pytest, dan bcrypt yang digunakan untuk implementasi teknis.
-
-Alat bantu AI:
-
-- GitHub Copilot digunakan sebagai alat bantu penulisan dan pemeriksaan kode/dokumentasi.
-- Seluruh rancangan bisnis, implementasi fitur, hasil pengujian, dan dokumen tetap ditinjau serta dipahami oleh anggota kelompok.
-- AI tidak menggantikan tanggung jawab kelompok atas kebenaran kode, dashboard, ERD, dan dokumen UAS.
